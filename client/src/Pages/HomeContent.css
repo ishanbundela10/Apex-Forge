@@ -1,0 +1,318 @@
+/* HOME RIGHT COLUMN LAYOUT */
+.home-right-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding-bottom: 2rem;
+}
+
+.home-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+
+.section-sub {
+  font-size: 0.85rem;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.text-gold { color: #e5b869; }
+
+/* HALL OF FAME GRID */
+.hall-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+@media (max-width: 900px) {
+  .hall-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hall-card {
+  position: relative;
+  background: #121620;
+  border: 1px solid #232a3b;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.hall-card:hover {
+  border-color: #e5b869;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(229, 184, 105, 0.15);
+}
+
+.hall-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+  transition: transform 0.5s ease;
+}
+
+.hall-card:hover .hall-img {
+  transform: scale(1.08);
+  filter: brightness(0.65);
+}
+
+.hall-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.bg-cyan { background: rgba(0, 240, 255, 0.2); color: #00f0ff; border: 1px solid #00f0ff; }
+.bg-amber { background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid #f59e0b; }
+.bg-gold { background: rgba(229, 184, 105, 0.2); color: #e5b869; border: 1px solid #e5b869; }
+
+.hall-info {
+  position: relative;
+  z-index: 2;
+  padding: 1.2rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(10, 12, 16, 0.95) 100%);
+}
+
+.hall-brand {
+  font-size: 0.75rem;
+  color: #e5b869;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hall-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  margin: 2px 0 4px 0;
+}
+
+.hall-stat {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: #00f0ff;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* CATEGORIES GRID */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cat-card {
+  height: 140px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  text-decoration: none;
+  border: 1px solid #232a3b;
+  transition: all 0.3s ease;
+}
+
+.cat-card.hypercar { background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80') center/cover; }
+.cat-card.jdm { background: url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80') center/cover; }
+.cat-card.track { background: url('https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=600&q=80') center/cover; }
+.cat-card.classic { background: url('https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=600&q=80') center/cover; }
+
+.cat-card-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 12, 16, 0.65);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1rem;
+  transition: background 0.3s ease;
+}
+
+.cat-card:hover .cat-card-overlay {
+  background: rgba(10, 12, 16, 0.4);
+}
+
+.cat-card:hover {
+  border-color: #e5b869;
+  transform: translateY(-3px);
+}
+
+.cat-card h4 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  color: #fff;
+  margin: 0 0 4px 0;
+}
+
+.cat-card p {
+  color: #9ca3af;
+  font-size: 0.75rem;
+  margin: 0;
+}
+
+/* BUILDER CTA BANNER */
+.builder-cta-banner {
+  background: linear-gradient(90deg, #121620 0%, #1a202c 100%);
+  border: 1px solid #e5b869;
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  box-shadow: 0 10px 30px rgba(229, 184, 105, 0.1);
+}
+
+@media (max-width: 768px) {
+  .builder-cta-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.cta-text {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.cta-text h3 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.2rem;
+  color: #fff;
+  margin: 0 0 4px 0;
+}
+
+.cta-text p {
+  color: #9ca3af;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.cta-btn {
+  background: #e5b869;
+  color: #000;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  padding: 12px 24px;
+  border-radius: 10px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #f3ca7e;
+  transform: translateX(4px);
+}
+/* CATEGORY BUTTONS OVERRIDE */
+button.cat-card {
+  border: 1px solid #232a3b;
+  outline: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+button.cat-card.active-cat {
+  border-color: #e5b869;
+  box-shadow: 0 0 20px rgba(229, 184, 105, 0.4);
+}
+
+/* CATEGORY RESULTS FILTERED GRID */
+.category-results {
+  background: #121620;
+  border: 1px solid #e5b869;
+  border-radius: 16px;
+  padding: 1.5rem;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.close-cat-btn {
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid #ef4444;
+  color: #ef4444;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.close-cat-btn:hover {
+  background: #ef4444;
+  color: #fff;
+}
+
+.category-cars-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.no-cat-cars {
+  color: #9ca3af;
+  text-align: center;
+  padding: 2rem 0;
+}

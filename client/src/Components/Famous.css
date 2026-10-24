@@ -48,9 +48,9 @@
 }
 
 /* PAUSE ON HOVER */
-/* .slider-wrapper:hover .famouscards-marquee {
+.slider-wrapper:hover .famouscards-marquee {
   animation-play-state: paused;
-} */
+}
 
 /* INFINITE SCROLL ANIMATION */
 @keyframes marquee-scroll {

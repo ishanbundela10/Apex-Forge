@@ -7,6 +7,7 @@ import { createBrowserRouter, Outlet, RouterProvider, useLocation } from 'react-
 import IsHome from './Pages/IsHome'
 import Footer from './Components/Footer'
 import ScrollToTop from './Components/ScrollToTop'
+import RevWidget from './Components/RevWidget'
 
 function AppLayout() {
   const location = useLocation();
@@ -23,6 +24,7 @@ function AppLayout() {
             <IsHome /> : <Outlet />
           }
         </main>
+        <RevWidget />
         <Footer />
       </div>
 

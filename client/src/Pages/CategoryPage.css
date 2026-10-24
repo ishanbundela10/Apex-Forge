@@ -1,0 +1,222 @@
+.category-page-container {
+  min-height: 100vh;
+  background: #0a0c10;
+  color: #f3f4f6;
+  font-family: 'Rajdhani', sans-serif;
+}
+
+.cat-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.cat-main {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* TOPBAR */
+.cat-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  text-decoration: none;
+  color: #e5e7eb;
+  background: #1f2937;
+  border: 1px solid #374151;
+  padding: 0.55rem 1rem;
+  border-radius: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.cat-btn:hover {
+  background: #374151;
+}
+
+.cat-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #e5b869;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.cat-back-btn:hover {
+  text-decoration: underline;
+}
+
+/* HEADER CARD */
+.cat-header-card {
+  background: #121620;
+  border: 1px solid #232a3b;
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 184, 105, 0.1);
+  border: 1px solid rgba(229, 184, 105, 0.3);
+  color: #e5b869;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.cat-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: #fff;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: 1px;
+}
+
+.cat-desc {
+  color: #9ca3af;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.cat-stat-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.8rem 1.2rem;
+  border-radius: 1rem;
+  text-align: center;
+  min-width: 110px;
+}
+
+.stat-lbl {
+  display: block;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  text-transform: uppercase;
+}
+
+.stat-num {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #00f0ff;
+}
+
+/* FILTER BAR */
+.cat-filter-bar {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cat-search-input {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #121620;
+  border: 1px solid #232a3b;
+  border-radius: 0.9rem;
+  padding: 0.7rem 1rem;
+}
+
+.cat-search-input input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  width: 100%;
+}
+
+.cat-sort-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #121620;
+  border: 1px solid #232a3b;
+  border-radius: 0.9rem;
+  padding: 0.7rem 1rem;
+  color: #9ca3af;
+}
+
+.cat-sort-select select {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cat-sort-select option {
+  background: #121620;
+  color: #fff;
+}
+
+/* CARS GRID */
+.cat-cars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+
+.cat-loading, .cat-empty {
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #121620;
+  border: 1px solid #232a3b;
+  border-radius: 1rem;
+  color: #9ca3af;
+  text-align: center;
+}
+
+.cat-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(229, 184, 105, 0.2);
+  border-top-color: #e5b869;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 900px) {
+  .cat-layout { flex-direction: column; }
+  .cat-header-card { flex-direction: column; align-items: flex-start; }
+}

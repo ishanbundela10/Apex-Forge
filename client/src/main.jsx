@@ -12,6 +12,7 @@ import Contact from './Pages/Contact.jsx'
 import Terms from './Pages/Terms.jsx'
 import Privacy from './Pages/Privacy.jsx'
 import Safety from './Pages/Safety.jsx'
+import CategoryPage from './Pages/Categorypage.jsx'
 
 const router = createBrowserRouter([
   {
@@ -52,6 +53,10 @@ const router = createBrowserRouter([
     {
       path: "safety",
       element: <Safety />
+    },
+    {
+      path: "/category/:categoryType",
+      element: <CategoryPage />
     }
 
     ],

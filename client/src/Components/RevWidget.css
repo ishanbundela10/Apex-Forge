@@ -1,0 +1,201 @@
+/* CONTAINER - STICKY AT BOTTOM CENTER */
+.rev-widget-container {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: rgba(10, 12, 16, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 10px 20px;
+  border-radius: 50px;
+  border: 1px solid rgba(229, 184, 105, 0.3);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(229, 184, 105, 0.1);
+  z-index: 9999;
+  transition: all 0.3s ease;
+}
+
+.rev-widget-container:hover {
+  border-color: rgba(229, 184, 105, 0.6);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 30px rgba(229, 184, 105, 0.2);
+}
+
+/* =========================================
+   SPEEDOMETER (REV BUTTON)
+========================================= */
+.speedometer-btn {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(from 180deg, #1f2937, #0a0c10, #1f2937);
+  border: 2px solid #e5b869;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 15px rgba(229, 184, 105, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  overflow: hidden;
+}
+
+.speedometer-btn:hover {
+  transform: scale(1.05);
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.8), 0 0 25px rgba(229, 184, 105, 0.6);
+}
+
+.speedo-bg {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.speedo-icon {
+  color: #fff;
+  opacity: 0.8;
+  margin-top: -5px;
+}
+
+.rpm-text {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.5rem;
+  font-weight: 800;
+  color: #e5b869;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+/* THE NEEDLE */
+.needle-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) rotate(-130deg); /* Start position */
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.needle {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: 3px;
+  height: 40%;
+  background: #ef4444; /* Red needle */
+  transform: translateX(-50%);
+  border-radius: 3px;
+  box-shadow: 0 0 8px #ef4444;
+}
+
+.needle::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: #e5b869;
+  border-radius: 50%;
+}
+
+/* NEEDLE ANIMATION WHEN CLICKED */
+.speedometer-btn.revving .needle-container {
+  animation: sweepNeedle 3s ease-in-out;
+}
+
+@keyframes sweepNeedle {
+  0% { transform: translate(-50%, -50%) rotate(-130deg); }
+  10% { transform: translate(-50%, -50%) rotate(100deg); } /* Rev up */
+  20% { transform: translate(-50%, -50%) rotate(70deg); }  /* Drop slightly */
+  30% { transform: translate(-50%, -50%) rotate(120deg); } /* Rev higher */
+  60% { transform: translate(-50%, -50%) rotate(130deg); } /* Max out */
+  100% { transform: translate(-50%, -50%) rotate(-130deg); } /* Back to zero */
+}
+
+/* =========================================
+   AUDIO WAVES (VISUALIZER)
+========================================= */
+.sound-waves {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  transition: opacity 0.3s ease, width 0.3s ease;
+}
+
+.sound-waves.active {
+  opacity: 1;
+  width: 40px; /* Expands when active */
+}
+
+.bar {
+  width: 3px;
+  height: 4px;
+  background: #00f0ff; /* Cyan wave */
+  border-radius: 2px;
+  box-shadow: 0 0 5px #00f0ff;
+}
+
+/* Wave Animations */
+.sound-waves.active .bar {
+  animation: wavePulse 0.4s infinite alternate ease-in-out;
+}
+
+.sound-waves.active .bar:nth-child(1) { animation-delay: 0.0s; }
+.sound-waves.active .bar:nth-child(2) { animation-delay: 0.1s; }
+.sound-waves.active .bar:nth-child(3) { animation-delay: 0.2s; }
+.sound-waves.active .bar:nth-child(4) { animation-delay: 0.15s; }
+.sound-waves.active .bar:nth-child(5) { animation-delay: 0.05s; }
+
+@keyframes wavePulse {
+  0% { height: 4px; background: #00f0ff; }
+  100% { height: 24px; background: #e5b869; box-shadow: 0 0 10px #e5b869; }
+}
+
+/* =========================================
+   BUILDER BUTTON (RIGHT SIDE)
+========================================= */
+.widget-builder-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(229, 184, 105, 0.1);
+  border: 1px solid rgba(229, 184, 105, 0.4);
+  color: #e5b869;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.widget-builder-btn:hover {
+  background: #e5b869;
+  color: #000;
+  box-shadow: 0 0 15px rgba(229, 184, 105, 0.4);
+  transform: translateX(2px);
+}
+
+.builder-icon {
+  margin-top: -1px;
+}
+
+/* Hide on very small screens if it gets in the way */
+@media (max-width: 500px) {
+  .builder-text { display: none; }
+  .widget-builder-btn { padding: 8px; border-radius: 50%; }
+}
