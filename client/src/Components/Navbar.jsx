@@ -8,7 +8,7 @@ const Navbar = () => {
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   // LIVE SEARCH STATES
   const [allCars, setAllCars] = useState([]);
   const [searchResults, setSearchResults] = useState([]);
@@ -173,7 +173,7 @@ const Navbar = () => {
             </NavLink>
           </li>
           <li className="nav-item">
-            <NavLink to="/builder" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+            <NavLink to="/makedreamcar" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
               BUILDER
             </NavLink>
           </li>

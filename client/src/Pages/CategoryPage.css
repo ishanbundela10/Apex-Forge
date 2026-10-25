@@ -189,7 +189,8 @@
   gap: 1.25rem;
 }
 
-.cat-loading, .cat-empty {
+.cat-loading,
+.cat-empty {
   min-height: 250px;
   display: flex;
   flex-direction: column;
@@ -213,10 +214,18 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @media (max-width: 900px) {
-  .cat-layout { flex-direction: column; }
-  .cat-header-card { flex-direction: column; align-items: flex-start; }
+  .cat-layout {
+    flex-direction: column;
+  }
+
+  .cat-header-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

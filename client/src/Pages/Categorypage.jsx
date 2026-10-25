@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
-import { 
-  ArrowLeft, Home, Flame, Search, LayoutGrid, 
-  Car, Zap, Gauge, Timer, AlertCircle 
+import {
+  ArrowLeft, Home, Flame, Search, LayoutGrid,
+  Car, Zap, Gauge, Timer, AlertCircle
 } from 'lucide-react';
 import Sidebar from '../Components/Sidebar';
 import VehicleCard from '../Components/VehicleCard';
@@ -75,9 +75,9 @@ const CategoryPage = () => {
       }
       if (key === 'track') {
         return (
-          type.includes('track') || 
-          type.includes('race') || 
-          type.includes('gt3') || 
+          type.includes('track') ||
+          type.includes('race') ||
+          type.includes('gt3') ||
           type.includes('cup') ||
           type.includes('rally')
         );

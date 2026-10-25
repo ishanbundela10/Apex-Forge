@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Dark Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#101522" />
+      <stop offset="45%" stop-color="#07090e" />
+      <stop offset="100%" stop-color="#020305" />
+    </linearGradient>
+
+    <!-- Molten Gold Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb" />
+      <stop offset="20%" stop-color="#fde047" />
+      <stop offset="50%" stop-color="#f59e0b" />
+      <stop offset="85%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#78350f" />
+    </linearGradient>
+
+    <!-- Gold Rim Accent Gradient -->
+    <linearGradient id="goldRim" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#78350f" />
+      <stop offset="30%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#fef08a" />
+      <stop offset="100%" stop-color="#92400e" />
+    </linearGradient>
+
+    <!-- Electric Amber Neon Gradient -->
+    <linearGradient id="amberNeon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#fef08a" />
+      <stop offset="70%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#ea580c" />
+    </linearGradient>
+
+    <!-- Carbon Dark Metallic Body Gradient -->
+    <linearGradient id="carbonBody" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="45%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#04060b" />
+    </linearGradient>
+
+    <!-- Cockpit Windshield Tint -->
+    <linearGradient id="windshieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.35" />
+      <stop offset="40%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+
+    <!-- Center Forge Fire Glow -->
+    <radialGradient id="forgeHeat" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.6" />
+      <stop offset="35%" stop-color="#ea580c" stop-opacity="0.3" />
+      <stop offset="70%" stop-color="#9a3412" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Headlight Neon Bloom Filter -->
+    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur1" />
+      <feGaussianBlur stdDeviation="3" result="blur2" />
+      <feMerge>
+        <feMergeNode in="blur1" />
+        <feMergeNode in="blur2" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="apexSparkle" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. BASE BADGE (Squircle Frame with Gold Rim) -->
+  <rect x="16" y="16" width="480" height="480" rx="124" fill="url(#bgGrad)" stroke="url(#goldRim)" stroke-width="12" />
+  
+  <!-- Sleek Inner Border -->
+  <rect x="30" y="30" width="452" height="452" rx="110" fill="none" stroke="rgba(245, 158, 11, 0.28)" stroke-width="2.5" />
+
+  <!-- 2. FORGE HEAT BLOOM -->
+  <circle cx="256" cy="290" r="195" fill="url(#forgeHeat)" />
+
+  <!-- 3. AERODYNAMIC RACING LINES IN BACKGROUND -->
+  <g opacity="0.16" stroke="url(#goldGrad)" stroke-width="1.5">
+    <path d="M 60 256 L 452 256" stroke-dasharray="6 8" />
+    <path d="M 100 450 L 256 70 L 412 450" fill="none" stroke-width="2" />
+    <path d="M 140 450 L 256 120 L 372 450" fill="none" />
+  </g>
+
+  <!-- 4. APEX SPEED CREST (Top Forged Wing) -->
+  <g filter="url(#apexSparkle)">
+    <!-- Apex Arrowhead / Chevron -->
+    <path d="M 256 68 
+             L 294 104 
+             L 276 106 
+             L 256 86 
+             L 236 106 
+             L 218 104 Z" 
+          fill="url(#goldGrad)" />
+    <!-- Bright Apex Spark -->
+    <circle cx="256" cy="74" r="5" fill="#ffffff" />
+    <line x1="256" y1="60" x2="256" y2="88" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+    <line x1="242" y1="74" x2="270" y2="74" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- 5. SUPERCAR BODY - LOW-SLUNG, WIDE AGGRESSIVE HYPERCAR PROFILE -->
+  
+  <!-- Outer Sculpted Hypercar Body Shell -->
+  <path d="M 256 172 
+           C 224 172 195 198 178 226
+           C 152 234 114 252 96 280
+           C 82 302 78 334 86 352
+           C 98 370 144 374 186 370
+           C 220 367 242 368 256 370
+           C 270 368 292 367 326 370
+           C 368 374 414 370 426 352
+           C 434 334 430 302 416 280
+           C 398 252 360 234 334 226
+           C 317 198 288 172 256 172 Z"
+        fill="url(#carbonBody)"
+        stroke="url(#goldGrad)"
+        stroke-width="3.5" />
+
+  <!-- Fender Flare Creases (Muscular Shoulders) -->
+  <path d="M 178 226 C 138 244 100 274 90 315" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.75" />
+  <path d="M 334 226 C 374 244 412 274 422 315" fill="none" stroke="url(#goldGrad)" stroke-width="2" opacity="0.75" />
+
+  <!-- 6. AERODYNAMIC COCKPIT CANOPY (Windshield & Roof) -->
+  <path d="M 256 174 
+           C 232 174 204 202 190 238 
+           C 214 245 256 248 256 248 
+           C 256 248 298 245 322 238 
+           C 308 202 280 174 256 174 Z" 
+        fill="url(#windshieldGrad)" 
+        stroke="url(#goldGrad)" 
+        stroke-width="3" />
+
+  <!-- Windshield Reflection Highlight -->
+  <path d="M 254 180 
+           C 242 190 226 214 216 235 
+           C 226 238 238 240 248 241 
+           C 246 216 250 196 254 180 Z" 
+        fill="#ffffff" 
+        opacity="0.3" />
+
+  <!-- Roof Air Induction Scoop -->
+  <polygon points="252,158 260,158 258,175 254,175" fill="url(#goldGrad)" />
+
+  <!-- Aerodynamic Side Mirrors -->
+  <path d="M 188 234 L 160 224 L 162 234 L 186 240 Z" fill="url(#goldGrad)" />
+  <path d="M 324 234 L 352 224 L 350 234 L 326 240 Z" fill="url(#goldGrad)" />
+
+  <!-- 7. HOOD AERODYNAMICS & CENTER NOSE CREST -->
+  <!-- Aerodynamic Air Extractors on Hood (Forming the Apex 'A' Motif) -->
+  <polygon points="256,248 230,314 282,314" fill="#06090f" stroke="rgba(245, 158, 11, 0.5)" stroke-width="2" />
+  <line x1="256" y1="250" x2="256" y2="310" stroke="url(#amberNeon)" stroke-width="2.5" opacity="0.8" />
+
+  <!-- Center Nose Emblem Badge (Forged Apex Diamond) -->
+  <polygon points="256,285 268,300 256,315 244,300" fill="url(#goldGrad)" filter="url(#apexSparkle)" />
+
+  <!-- 8. AGGRESSIVE HYPERCAR HEADLIGHTS (Fierce Dual Laser Blades) -->
+  <!-- Left Laser Headlight Assembly -->
+  <g filter="url(#neonGlow)">
+    <!-- Primary Upper LED Blade -->
+    <polygon points="112,298 186,294 182,305 116,311" fill="url(#amberNeon)" />
+    <polygon points="118,300 182,296 180,302 122,308" fill="#ffffff" />
+    <!-- Secondary Lower Fang DRL -->
+    <polygon points="120,314 148,342 142,346 116,322" fill="url(#amberNeon)" />
+    <polygon points="124,316 144,340 140,343 120,323" fill="#ffffff" />
+  </g>
+
+  <!-- Right Laser Headlight Assembly (Symmetric) -->
+  <g filter="url(#neonGlow)">
+    <!-- Primary Upper LED Blade -->
+    <polygon points="400,298 326,294 330,305 396,311" fill="url(#amberNeon)" />
+    <polygon points="394,300 330,296 332,302 390,308" fill="#ffffff" />
+    <!-- Secondary Lower Fang DRL -->
+    <polygon points="392,314 364,342 370,346 396,322" fill="url(#amberNeon)" />
+    <polygon points="388,316 368,340 372,343 392,323" fill="#ffffff" />
+  </g>
+
+  <!-- 9. FRONT BUMPER, INTAKES & CARBON SPLITTER -->
+  <!-- Center Main Radiator / Intercooler Grille -->
+  <path d="M 204 336 L 308 336 L 298 368 L 214 368 Z" fill="#04060a" stroke="rgba(245, 158, 11, 0.45)" stroke-width="1.5" />
+  <line x1="210" y1="347" x2="302" y2="347" stroke="rgba(245, 158, 11, 0.3)" stroke-width="1.5" />
+  <line x1="216" y1="358" x2="296" y2="358" stroke="rgba(245, 158, 11, 0.3)" stroke-width="1.5" />
+
+  <!-- Left Brake Duct -->
+  <polygon points="98,336 152,334 146,364 92,360" fill="#04060a" stroke="rgba(245, 158, 11, 0.35)" stroke-width="1.5" />
+
+  <!-- Right Brake Duct -->
+  <polygon points="414,336 360,334 366,364 420,360" fill="#04060a" stroke="rgba(245, 158, 11, 0.35)" stroke-width="1.5" />
+
+  <!-- Aerodynamic Front Splitter with Center Drop Chin -->
+  <path d="M 76 366 
+           L 124 386 
+           L 204 384 
+           L 256 402 
+           L 308 384 
+           L 388 386 
+           L 436 366 
+           L 446 376 
+           L 392 398 
+           L 256 418 
+           L 120 398 
+           L 66 376 Z" 
+        fill="#070a10" 
+        stroke="url(#goldGrad)" 
+        stroke-width="3.5" />
+
+  <!-- Gold Splitter Winglet Endplates -->
+  <polygon points="66,376 82,366 86,390 70,390" fill="url(#goldGrad)" />
+  <polygon points="446,376 430,366 426,390 442,390" fill="url(#goldGrad)" />
+
+  <!-- Aerodynamic Lower Ground Effects Diffuser Strakes -->
+  <line x1="220" y1="400" x2="220" y2="426" stroke="url(#goldGrad)" stroke-width="2.5" />
+  <line x1="256" y1="404" x2="256" y2="432" stroke="url(#goldGrad)" stroke-width="3" />
+  <line x1="292" y1="400" x2="292" y2="426" stroke="url(#goldGrad)" stroke-width="2.5" />
+</svg>

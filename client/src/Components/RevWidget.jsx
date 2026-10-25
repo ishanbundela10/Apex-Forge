@@ -9,9 +9,9 @@ const RevWidget = () => {
 
   const handleRevEngine = () => {
     if (isRevving) return; // Prevent spam clicking
-    
+
     setIsRevving(true);
-    
+
     // Play the audio
     if (audioRef.current) {
       audioRef.current.currentTime = 0; // Reset audio to start
@@ -21,12 +21,12 @@ const RevWidget = () => {
     // Stop animation after 3 seconds (match with audio length)
     setTimeout(() => {
       setIsRevving(false);
-    }, 5000);
+    }, 8000);
   };
 
   return (
     <div className="rev-widget-container">
-      
+
       {/* 🔊 Hidden Audio Element (V12 Engine Rev Sound) */}
       <audio ref={audioRef} preload="auto">
         <source src="../../public/u_logan-2016-chevrolet-544738.mp3" type="audio/ogg" />
@@ -38,8 +38,8 @@ const RevWidget = () => {
       </div>
 
       {/* CENTER: SPEEDOMETER REV BUTTON */}
-      <button 
-        className={`speedometer-btn ${isRevving ? 'revving' : ''}`} 
+      <button
+        className={`speedometer-btn ${isRevving ? 'revving' : ''}`}
         onClick={handleRevEngine}
         title="Rev the Engine!"
       >
@@ -47,7 +47,7 @@ const RevWidget = () => {
           <Gauge className="speedo-icon" size={28} />
           <span className="rpm-text">REV</span>
         </div>
-        
+
         {/* The Needle that rotates */}
         <div className="needle-container">
           <div className="needle"></div>
@@ -64,7 +64,7 @@ const RevWidget = () => {
         <Wrench size={18} className="builder-icon" />
         <span className="builder-text">BUILDER</span>
       </Link> */}
-      
+
     </div>
   );
 };
