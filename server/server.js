@@ -2,13 +2,13 @@ console.log("file loaded")
 
 import express from "express"
 import cors from "cors"
-import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { DB_NAME } from "./constants.js";
 import connectDB from "./src/db/index.js";
 import carsroutes from "./src/routes/cars.routes.js";
 import companyroutes from "./src/routes/company.routes.js";
 import brandoverviewroutes from "./src/routes/brandoverview.routes.js";
+import bikesroutes from "./src/routes/bikes.routes.js";
 
 dotenv.config();
 
@@ -39,29 +39,30 @@ connectDB();
 // // /api/search?q=ferrari
 
 // app.get("/api/search", (req,res)=>{
-  
+
 //   const q = req.query.q;
-  
+
 //   const result = cars.filter(car =>
 //     car.name.toLowerCase()
 //     .includes(q.toLowerCase())
 //   )
-  
+
 //   res.json(result);
 
 // })
 
-app.get("/", (req, res)=>{
-  res.send('hello');
-  
+app.get("/", (req, res) => {
+  res.send('hello its is an apex forge server');
+
 })
 
 // routes
 
 app.use("/api/cars", carsroutes);
+app.use("/api/bikes", bikesroutes);
 app.use("/api/companies", companyroutes);
-app.use("/api/brands", brandoverviewroutes )
+app.use("/api/brands", brandoverviewroutes);
 
-app.listen(port, ()=>{
+app.listen(port, () => {
   console.log(`App is listening on port ${port}`)
 })

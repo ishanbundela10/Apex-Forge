@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Car, Bike, Search, Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
 import Button from './Button';
 import make_car from '../assets/make_car.jpg';
@@ -8,6 +8,10 @@ import './Sidebar.css';
 function Sidebar({ companies = [] }) {
   const [showAll, setShowAll] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const location = useLocation();
+
+  const isBikes = location.pathname.startsWith('/bikes');
+  const isCars = !isBikes;
 
   // Search logic: uses .includes() instead of .startsWith() for better results
   const filteredCompanies = companies.filter((company) =>
@@ -25,11 +29,11 @@ function Sidebar({ companies = [] }) {
 
       {/* QUICK CATEGORY SWITCHER */}
       <div className="category-row">
-        <Link to="/" className="cat-btn active" title="Cars Catalog">
+        <Link to="/" className={`cat-btn ${isCars ? 'active' : ''}`} title="Cars Catalog">
           <Car size={20} />
           <span>Cars</span>
         </Link>
-        <Link to="/bikes" className="cat-btn coming-soon" title="Motorcycles (Coming Soon)">
+        <Link to="/bikes" className={`cat-btn ${isBikes ? 'active' : ''}`} title="Superbikes Catalog">
           <Bike size={20} />
           <span>Bikes</span>
         </Link>

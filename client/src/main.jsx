@@ -13,12 +13,18 @@ import Terms from './Pages/Terms.jsx'
 import Privacy from './Pages/Privacy.jsx'
 import Safety from './Pages/Safety.jsx'
 import CategoryPage from './Pages/Categorypage.jsx'
+import BikesPage from './Pages/BikesPage.jsx'
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <App />,
-    children: [{
+    children: [
+    {
+      path: "bikes",
+      element: <BikesPage />
+    },
+    {
       path: "brand/:brandName",
       element: <BrandPage />
     },

@@ -1,43 +1,45 @@
 @import "tailwindcss";
 
-:root{
-    --primary:rgb(34, 40, 49);
-    --cards:#393E46;
-    --hover:#948979;
-    --text:#ffffff;
+:root {
+    --primary: rgb(34, 40, 49);
+    --cards: #393E46;
+    --hover: #948979;
+    --text: #ffffff;
 }
 
 /* for navbar active */
-.NavActive{
+.NavActive {
     background-color: var(--cards);
     border-radius: 50px;
     color: white;
-    transition:all 0.5s ease-in;
+    transition: all 0.5s ease-in;
 }
 
 
-body{
+body {
     background-color: var(--primary);
     color: var(--text);
     padding-top: 70px;
 }
-html{
+
+html {
     scrollbar-width: thin;
 }
 
 /* ishome */
 
-.maincontent{
+.maincontent {
     display: flex;
     box-sizing: border-box;
     /* justify-content: space-between; */
     align-items: flex-start;
     gap: 1.5rem;
-    padding: 1rem;
+    /* padding: 1rem; */
 }
+
 /* cardetails */
 
-.fill{
+.fill {
     position: relative;
     z-index: 1;
     width: 100%;
@@ -46,7 +48,8 @@ html{
     border-radius: 10px;
     overflow: hidden;
 }
-.fill_inside{
+
+.fill_inside {
     position: absolute;
     border-radius: 10px;
     z-index: 1999;

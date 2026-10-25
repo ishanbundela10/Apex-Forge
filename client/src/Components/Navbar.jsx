@@ -173,6 +173,11 @@ const Navbar = () => {
             </NavLink>
           </li>
           <li className="nav-item">
+            <NavLink to="/bikes" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
+              BIKES
+            </NavLink>
+          </li>
+          <li className="nav-item">
             <NavLink to="/makedreamcar" className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}>
               BUILDER
             </NavLink>
@@ -209,7 +214,12 @@ const Navbar = () => {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/builder" onClick={() => setIsMobileMenuOpen(false)} className={({ isActive }) => (isActive ? 'mobile-link active' : 'mobile-link')}>
+              <NavLink to="/bikes" onClick={() => setIsMobileMenuOpen(false)} className={({ isActive }) => (isActive ? 'mobile-link active' : 'mobile-link')}>
+                BIKES
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/makedreamcar" onClick={() => setIsMobileMenuOpen(false)} className={({ isActive }) => (isActive ? 'mobile-link active' : 'mobile-link')}>
                 DREAM BUILDER
               </NavLink>
             </li>
