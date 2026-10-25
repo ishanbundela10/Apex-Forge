@@ -1,14 +1,70 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Gauge, Wrench } from 'lucide-react';
 import './RevWidget.css';
 
 const RevWidget = () => {
   const [isRevving, setIsRevving] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const audioRef = useRef(null);
 
+  // Automatically detect whenever any modal is mounted or open in the DOM
+  useEffect(() => {
+    const modalSelectors = [
+      '.modal-overlay',
+      '.modal',
+      '.summary-modal',
+      'dialog[open]',
+      '[role="dialog"]',
+      '[data-modal]',
+      '.dialog-overlay',
+      '.popup-overlay'
+    ].join(', ');
+
+    const checkIfModalOpen = () => {
+      const modal = document.querySelector(modalSelectors);
+      setIsModalOpen(!!modal);
+    };
+
+    // Initial check on mount
+    checkIfModalOpen();
+
+    // Observe DOM mutations to detect dynamically opened/closed modals
+    const observer = new MutationObserver(() => {
+      checkIfModalOpen();
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'open', 'style', 'hidden']
+    });
+
+    // Also support custom window events if dispatched
+    const handleModalOpen = () => setIsModalOpen(true);
+    const handleModalClose = () => checkIfModalOpen();
+
+    window.addEventListener('modal:open', handleModalOpen);
+    window.addEventListener('modal:close', handleModalClose);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('modal:open', handleModalOpen);
+      window.removeEventListener('modal:close', handleModalClose);
+    };
+  }, []);
+
+  // Pause engine audio if a modal opens while revving
+  useEffect(() => {
+    if (isModalOpen && audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+      setIsRevving(false);
+    }
+  }, [isModalOpen]);
+
   const handleRevEngine = () => {
-    if (isRevving) return; // Prevent spam clicking
+    if (isRevving || isModalOpen) return; // Prevent revving if already running or if modal is open
 
     setIsRevving(true);
 
@@ -18,14 +74,17 @@ const RevWidget = () => {
       audioRef.current.play();
     }
 
-    // Stop animation after 3 seconds (match with audio length)
+    // Stop animation after 8 seconds (match with audio length)
     setTimeout(() => {
       setIsRevving(false);
     }, 8000);
   };
 
   return (
-    <div className="rev-widget-container">
+    <div
+      className={`rev-widget-container ${isModalOpen ? 'modal-hidden' : ''}`}
+      aria-hidden={isModalOpen}
+    >
 
       {/* 🔊 Hidden Audio Element (V12 Engine Rev Sound) */}
       <audio ref={audioRef} preload="auto">

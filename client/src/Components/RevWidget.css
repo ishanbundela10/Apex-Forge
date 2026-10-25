@@ -15,12 +15,29 @@
   border: 1px solid rgba(229, 184, 105, 0.3);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 20px rgba(229, 184, 105, 0.1);
   z-index: 9999;
-  transition: all 0.3s ease;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .rev-widget-container:hover {
   border-color: rgba(229, 184, 105, 0.6);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 30px rgba(229, 184, 105, 0.2);
+}
+
+/* =========================================
+   HIDE WIDGET WHEN ANY MODAL IS OPEN
+========================================= */
+.rev-widget-container.modal-hidden,
+body:has(.modal-overlay) .rev-widget-container,
+body:has(.modal) .rev-widget-container,
+body:has(.summary-modal) .rev-widget-container,
+body:has(dialog[open]) .rev-widget-container,
+body:has([role="dialog"]) .rev-widget-container,
+body:has([data-modal]) .rev-widget-container,
+body:has(.popup-overlay) .rev-widget-container {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateX(-50%) translateY(80px) scale(0.9) !important;
 }
 
 /* =========================================
