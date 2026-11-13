@@ -44,7 +44,7 @@ const BRANDS = [
 ];
 
 const BikesPage = () => {
-  const [bikes, setBikes] = useState(BIKES_DATA);
+  const [bikes, setBikes] = useState();
   const [companies, setCompanies] = useState([]);
   const [activeCategory, setActiveCategory] = useState('ALL');
   const [selectedBrand, setSelectedBrand] = useState('All Brands');

@@ -2,8 +2,13 @@ import dotenv from "dotenv";
 dotenv.config();
 
 import connectDB from "./src/db/index.js";
-import { Car } from "./src/models/car.models.js"
-import cars from "./src/db/data/cars.js"
+
+// import { Car } from "./src/models/car.models.js"
+// import cars from "./src/db/data/cars.js"
+
+import { Bike } from "./src/models/bike.models.js";
+import { bikes } from "./src/db/data/bikes.js";
+
 
 // import { Company } from "./src/models/company.models.js";
 // import companies from "./src/db/data/company.js";
@@ -17,9 +22,9 @@ const seedData = async () => {
 
     // await Car.deleteMany(); // optional (clears old data)
 
-    await Car.insertMany(cars);
+    await Bike.insertMany(bikes);
 
-    console.log("cars inserted successfully");
+    console.log("bikes inserted successfully");
     process.exit();
   } catch (error) {
     console.error(error);

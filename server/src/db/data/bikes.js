@@ -1,4 +1,4 @@
-export const BIKES_DATA = [
+export const bikes = [
   {
     id: "kawasaki-ninja-h2r",
     brand: "Kawasaki",
